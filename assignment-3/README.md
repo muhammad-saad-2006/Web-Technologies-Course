@@ -9,6 +9,14 @@ Assignment 3 builds on the static Allbirds storefront created in Assignment 2. I
 
 This is a browser-side project. It does not use Node.js, Express, EJS, React, a database or a payment service.
 
+## Reference Website
+
+- **Name:** Allbirds
+- **URL:** https://www.allbirds.com/
+- **Reference screenshot:** `screenshots/reference-site.png`
+
+![Allbirds reference website screenshot](screenshots/reference-site.png)
+
 ---
 
 ## Features
@@ -92,18 +100,18 @@ assignment-3/
 
 ### Main files
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | Homepage and dynamically rendered Best Sellers container |
-| `product.html` | Reusable product detail page |
-| `cart.html` | Shopping cart interface |
-| `checkout.html` | Delivery form and order summary |
-| `products.json` | Product information used by Fetch API |
-| `script.js` | Announcement controls, product fetching/rendering, product detail rendering and Add to Cart |
-| `cart.js` | Cart rendering, quantity controls, removal and totals |
-| `checkout.js` | Checkout summary and client-side validation |
-| `style.css` | Shared storefront, product, cart and checkout styling |
-| `images/` | Product and campaign images reused from Assignment 2 |
+| File            | Purpose                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| `index.html`    | Homepage and dynamically rendered Best Sellers container                                    |
+| `product.html`  | Reusable product detail page                                                                |
+| `cart.html`     | Shopping cart interface                                                                     |
+| `checkout.html` | Delivery form and order summary                                                             |
+| `products.json` | Product information used by Fetch API                                                       |
+| `script.js`     | Announcement controls, product fetching/rendering, product detail rendering and Add to Cart |
+| `cart.js`       | Cart rendering, quantity controls, removal and totals                                       |
+| `checkout.js`   | Checkout summary and client-side validation                                                 |
+| `style.css`     | Shared storefront, product, cart and checkout styling                                       |
+| `images/`       | Product and campaign images reused from Assignment 2                                        |
 
 ---
 
@@ -120,26 +128,6 @@ Because the homepage loads `products.json` through the Fetch API, run the projec
 5. The browser should open the site at a local address similar to `http://127.0.0.1:5500`.
 
 Use the same Live Server origin when navigating between the homepage, product page, cart and checkout.
-
----
-
-## Suggested Test Checklist
-
-- [ ] Homepage loads all eight Best Sellers from `products.json`.
-- [ ] Product cards show the correct name, colour, price and image.
-- [ ] Each product card opens the product detail page for the selected product.
-- [ ] Each product detail page displays its size selector.
-- [ ] Add to Cart asks for a size when a size has not been selected.
-- [ ] Add to Cart updates the header count.
-- [ ] Cart items remain after refreshing or navigating between pages.
-- [ ] Cart quantity controls update item quantities and totals.
-- [ ] Remove deletes the selected item from the cart.
-- [ ] Empty cart state appears when all items are removed.
-- [ ] Invalid email and phone formats show errors and prevent checkout validation.
-- [ ] Valid checkout details display the demonstration confirmation message.
-- [ ] Browser Developer Tools Console has no errors during the tested flow.
-
-Capture the required browser screenshots after running these checks. Keep the actual screenshots with the assignment submission; do not mark a checklist item complete until it has been tested in the browser.
 
 ---
 
