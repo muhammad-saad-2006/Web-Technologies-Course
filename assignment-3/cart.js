@@ -12,10 +12,10 @@ function readCart() {
   }
 }
 
-let cart = readCart();
+let cartPageItems = readCart();
 
 function saveCart() {
-  localStorage.setItem(CART_PAGE_STORAGE_KEY, JSON.stringify(cart));
+  localStorage.setItem(CART_PAGE_STORAGE_KEY, JSON.stringify(cartPageItems));
 }
 
 function escapeCartHTML(value) {
@@ -29,7 +29,7 @@ function money(value) {
 }
 
 function getCartCount() {
-  return cart.reduce((total, item) => total + Number(item.quantity || 0), 0);
+  return cartPageItems.reduce((total, item) => total + Number(item.quantity || 0), 0);
 }
 
 function updateCartBadge() {
@@ -47,7 +47,7 @@ function renderCart() {
   const emptyState = document.getElementById("cart-empty-state");
   const cartContent = document.getElementById("cart-content");
   const itemCount = getCartCount();
-  const subtotal = cart.reduce((total, item) => {
+  const subtotal = cartPageItems.reduce((total, item) => {
     return total + Number(item.price) * Number(item.quantity || 0);
   }, 0);
 
@@ -57,10 +57,10 @@ function renderCart() {
   document.getElementById("cart-subtotal").textContent = money(subtotal);
   document.getElementById("cart-estimated-total").textContent = money(subtotal);
 
-  emptyState.hidden = cart.length !== 0;
-  cartContent.hidden = cart.length === 0;
+  emptyState.hidden = cartPageItems.length !== 0;
+  cartContent.hidden = cartPageItems.length === 0;
 
-  itemList.innerHTML = cart.map((item) => {
+  itemList.innerHTML = cartPageItems.map((item) => {
     const productId = escapeCartHTML(item.id);
     const size = escapeCartHTML(item.size || "");
     const name = escapeCartHTML(item.name);
@@ -101,7 +101,7 @@ function renderCart() {
   const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const percent = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
 
-  if (cart.length === 0) {
+  if (cartPageItems.length === 0) {
     shippingMessage.textContent = "Add items to your bag to see your shipping progress.";
   } else if (remaining > 0) {
     shippingMessage.textContent = `You're ${money(remaining)} away from free shipping on orders over ${money(FREE_SHIPPING_THRESHOLD)}.`;
@@ -115,17 +115,17 @@ function renderCart() {
 }
 
 function updateCartItem(productId, size, action) {
-  const itemIndex = cart.findIndex((item) =>
+  const itemIndex = cartPageItems.findIndex((item) =>
     item.id === productId && (item.size || "") === size
   );
   if (itemIndex === -1) return;
 
   if (action === "remove") {
-    cart = cart.filter((item, index) => index !== itemIndex);
+    cartPageItems = cartPageItems.filter((item, index) => index !== itemIndex);
   } else if (action === "increase") {
-    cart[itemIndex].quantity += 1;
+    cartPageItems[itemIndex].quantity += 1;
   } else if (action === "decrease") {
-    cart[itemIndex].quantity = Math.max(1, cart[itemIndex].quantity - 1);
+    cartPageItems[itemIndex].quantity = Math.max(1, cartPageItems[itemIndex].quantity - 1);
   }
 
   saveCart();
