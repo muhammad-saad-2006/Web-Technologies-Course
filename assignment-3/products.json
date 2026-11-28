@@ -42,7 +42,25 @@
     "price": 75,
     "image": "images/Best Sellers/women_canvas_cruiser_slip_on.png",
     "isNew": true,
-    "requiresSize": false
+    "requiresSize": true,
+    "sizeLabel": "Women's US size",
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11"
+    ],
+    "sizeNote": "The Cruiser Slip On Canvas fits true to size for most customers.",
+    "officialUrl": "https://www.allbirds.com/products/womens-cruiser-slip-on-canvas"
   },
   {
     "id": "womens-runner-nz-slip-on",
@@ -52,7 +70,25 @@
     "price": 105,
     "image": "images/Best Sellers/women_runner_nz_slip_on.png",
     "isNew": true,
-    "requiresSize": false
+    "requiresSize": true,
+    "sizeLabel": "Women's US size",
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11"
+    ],
+    "sizeNote": "The Runner NZ Slip On fits true to size for most customers.",
+    "officialUrl": "https://www.allbirds.com/products/womens-runner-nz-slip-on"
   },
   {
     "id": "womens-canvas-cruiser",
@@ -62,7 +98,25 @@
     "price": 75,
     "image": "images/Best Sellers/women_canvas_cruiser.png",
     "isNew": true,
-    "requiresSize": false
+    "requiresSize": true,
+    "sizeLabel": "Women's US size",
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11"
+    ],
+    "sizeNote": "The Cruiser Canvas fits true to size for most customers.",
+    "officialUrl": "https://www.allbirds.com/products/womens-cruiser-canvas"
   },
   {
     "id": "womens-tree-runner-nz",
@@ -72,7 +126,25 @@
     "price": 100,
     "image": "images/Best Sellers/womens_tree_runner_nz.png",
     "isNew": true,
-    "requiresSize": false
+    "requiresSize": true,
+    "sizeLabel": "Women's US size",
+    "sizes": [
+      "5",
+      "5.5",
+      "6",
+      "6.5",
+      "7",
+      "7.5",
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11"
+    ],
+    "sizeNote": "The Tree Runner NZ fits true to size for most customers.",
+    "officialUrl": "https://www.allbirds.com/products/womens-tree-runner-nz"
   },
   {
     "id": "mens-runner-nz-slip-on-mushroom",
@@ -82,7 +154,25 @@
     "price": 105,
     "image": "images/Best Sellers/mens_runner_nz.png",
     "isNew": true,
-    "requiresSize": false
+    "requiresSize": true,
+    "sizeLabel": "Men's US size",
+    "sizes": [
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "11.5",
+      "12",
+      "12.5",
+      "13",
+      "13.5",
+      "14"
+    ],
+    "sizeNote": "The Runner NZ Slip On fits true to size for most customers.",
+    "officialUrl": "https://www.allbirds.com/products/mens-runner-nz-slip-on"
   },
   {
     "id": "mens-runner-nz-slip-on-dark-navy",
@@ -92,7 +182,25 @@
     "price": 105,
     "image": "images/Best Sellers/mens_runner_nz_1.png",
     "isNew": true,
-    "requiresSize": false
+    "requiresSize": true,
+    "sizeLabel": "Men's US size",
+    "sizes": [
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "11.5",
+      "12",
+      "12.5",
+      "13",
+      "13.5",
+      "14"
+    ],
+    "sizeNote": "The Runner NZ Slip On fits true to size for most customers.",
+    "officialUrl": "https://www.allbirds.com/products/mens-runner-nz-slip-on"
   },
   {
     "id": "mens-cruiser",
@@ -102,6 +210,25 @@
     "price": 105,
     "image": "images/Best Sellers/mens_cruiser.png",
     "isNew": true,
-    "requiresSize": false
+    "requiresSize": true,
+    "sizeLabel": "Men's US size",
+    "sizes": [
+      "8",
+      "8.5",
+      "9",
+      "9.5",
+      "10",
+      "10.5",
+      "11",
+      "11.5",
+      "12",
+      "12.5",
+      "13",
+      "13.5",
+      "14",
+      "15"
+    ],
+    "sizeNote": "The Cruiser fits true to size for most customers.",
+    "officialUrl": "https://www.allbirds.com/products/mens-cruiser-natural-black-blizzard"
   }
 ]
