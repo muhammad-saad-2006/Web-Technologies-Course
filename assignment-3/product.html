@@ -28,68 +28,106 @@
   </head>
 
   <body>
-    <!-- Static announcement: this assignment focuses on HTML and CSS, not JavaScript -->
-    <div class="product-announcement text-white text-center py-2 px-3">
-      Free ground shipping on orders over $100
-    </div>
-
-    <!-- Responsive, static navigation shared visually with the homepage -->
-    <header class="product-site-header">
-      <nav
-        class="navbar product-navbar bg-white rounded-4 shadow-sm mx-3 mt-3 px-3 py-2"
+    <!-- Sticky header -->
+    <header class="sticky-top">
+      <!-- Announcement bar -->
+      <div
+        class="announcement-bar bg-dark text-white d-flex align-items-center justify-content-between position-relative px-1 py-2"
       >
-        <div
-          class="product-navbar-inner w-100 d-flex align-items-center justify-content-between flex-wrap gap-3"
+        <button
+          class="d-flex bg-transparent border-0 p-0 text-white"
+          id="previous-announcement"
         >
-          <a
-            class="navbar-brand m-0"
-            href="index.html"
-            aria-label="Allbirds homepage"
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            <img
-              src="images/allbirds-logo.png"
-              alt="Allbirds logo"
-              height="30"
-              class="d-block"
-            />
-          </a>
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <p
+          id="announcement-message"
+          class="position-absolute start-0 end-0 px-5 m-0 text-center lh-1 pe-none"
+        >
+          Due to increased demand, orders may take up to 30 days to ship.
+        </p>
+        <button
+          class="d-flex bg-transparent border-0 p-0 text-white"
+          id="next-announcement"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
 
+      <!-- Navbar -->
+      <nav
+        class="navbar navbar-expand-lg bg-white rounded-4 shadow-sm position-absolute top-100 start-0 end-0 mx-3 mt-3 px-3 py-0 py-lg-1"
+      >
+        <button
+          class="navbar-toggler border-0 p-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#main-menu"
+        >
+          <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <a class="navbar-brand mx-auto mx-lg-0" href="index.html">
+          <img
+            src="images/allbirds-logo.png"
+            alt="Allbirds logo"
+            height="30"
+            class="d-block"
+          />
+        </a>
+
+        <div
+          class="collapse navbar-collapse order-last order-lg-0"
+          id="main-menu"
+        >
           <ul
-            class="navbar-nav product-nav-links flex-row flex-wrap align-items-center justify-content-center gap-2 gap-lg-4 text-uppercase fw-semibold small"
+            class="navbar-nav flex-grow-1 justify-content-center gap-lg-4 text-uppercase fw-semibold small"
           >
             <li class="nav-item">
-              <a class="nav-link link-dark" href="index.html">Home</a>
+              <a class="nav-link link-dark" href="index.html#best-sellers">New Arrivals</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link link-dark" href="index.html#best-sellers"
-                >Best Sellers</a
-              >
+              <a class="nav-link link-dark" href="index.html#best-sellers">Shop All</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link link-dark" href="index.html">Men</a>
+              <a class="nav-link link-dark" href="index.html#best-sellers">Men</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link link-dark" href="index.html">Women</a>
+              <a class="nav-link link-dark" href="index.html#best-sellers">Women</a>
             </li>
           </ul>
+        </div>
 
-          <div class="d-flex align-items-center gap-3 fs-5 product-nav-actions">
-            <button
-              class="bg-transparent border-0 p-0 text-dark"
-              type="button"
-              aria-label="Search"
-            >
-              <i class="bi bi-search"></i>
-            </button>
-            <a
-              href="cart.html"
-              class="cart-count-link position-relative text-dark"
-              aria-label="Shopping cart"
-            >
-              <i class="bi bi-bag"></i>
-              <span class="cart-count-badge" id="cart-count" aria-live="polite">0</span>
-            </a>
-          </div>
+        <div class="d-flex gap-3 fs-5">
+          <button class="bg-transparent border-0 p-0 text-dark">
+            <i class="bi bi-search"></i>
+          </button>
+          <a href="cart.html" class="cart-count-link position-relative text-dark" aria-label="Shopping cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-count-badge" id="cart-count" aria-live="polite">0</span>
+          </a>
         </div>
       </nav>
     </header>

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | Allbirds Clone</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@300;400&display=swap" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Sticky header -->
+    <header class="sticky-top">
+      <!-- Announcement bar -->
+      <div
+        class="announcement-bar bg-dark text-white d-flex align-items-center justify-content-between position-relative px-1 py-2"
+      >
+        <button
+          class="d-flex bg-transparent border-0 p-0 text-white"
+          id="previous-announcement"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <p
+          id="announcement-message"
+          class="position-absolute start-0 end-0 px-5 m-0 text-center lh-1 pe-none"
+        >
+          Due to increased demand, orders may take up to 30 days to ship.
+        </p>
+        <button
+          class="d-flex bg-transparent border-0 p-0 text-white"
+          id="next-announcement"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navbar -->
+      <nav
+        class="navbar navbar-expand-lg bg-white rounded-4 shadow-sm position-absolute top-100 start-0 end-0 mx-3 mt-3 px-3 py-0 py-lg-1"
+      >
+        <button
+          class="navbar-toggler border-0 p-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#main-menu"
+        >
+          <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <a class="navbar-brand mx-auto mx-lg-0" href="index.html">
+          <img
+            src="images/allbirds-logo.png"
+            alt="Allbirds logo"
+            height="30"
+            class="d-block"
+          />
+        </a>
+
+        <div
+          class="collapse navbar-collapse order-last order-lg-0"
+          id="main-menu"
+        >
+          <ul
+            class="navbar-nav flex-grow-1 justify-content-center gap-lg-4 text-uppercase fw-semibold small"
+          >
+            <li class="nav-item">
+              <a class="nav-link link-dark" href="index.html#best-sellers">New Arrivals</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link-dark" href="index.html#best-sellers">Shop All</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link-dark" href="index.html#best-sellers">Men</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link link-dark" href="index.html#best-sellers">Women</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="d-flex gap-3 fs-5">
+          <button class="bg-transparent border-0 p-0 text-dark">
+            <i class="bi bi-search"></i>
+          </button>
+          <a href="cart.html" class="cart-count-link position-relative text-dark" aria-label="Shopping cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-count-badge" id="cart-count" aria-live="polite">0</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+
+    <main class="checkout-page">
+      <div class="container">
+        <nav class="cart-breadcrumb small" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="cart.html">Shopping Bag</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Checkout</span>
+        </nav>
+
+        <div class="checkout-heading">
+          <p class="cart-eyebrow">ALMOST THERE</p>
+          <h1 class="cart-page-title">Checkout</h1>
+          <p class="checkout-intro">Add your delivery details to continue with your order.</p>
+        </div>
+
+        <div id="checkout-empty-message" class="checkout-empty-message" hidden>
+          <h2>Your shopping bag is empty.</h2>
+          <p>Add something you love before continuing to checkout.</p>
+          <a href="index.html#best-sellers" class="btn btn-dark rounded-pill">Shop Best Sellers</a>
+        </div>
+
+        <div id="checkout-content" class="row g-4 g-xl-5 align-items-start">
+          <section class="col-12 col-lg-7">
+            <div class="checkout-form-panel">
+              <div class="checkout-section-heading">
+                <span class="checkout-step">1</span>
+                <div>
+                  <h2>Delivery information</h2>
+                  <p>Where should we send your order?</p>
+                </div>
+              </div>
+
+              <form id="checkout-form" novalidate>
+                <div class="checkout-field">
+                  <label for="customer-name" class="form-label">Full name</label>
+                  <input type="text" class="form-control checkout-input" id="customer-name" name="customerName" autocomplete="name" placeholder="e.g. Muhammad Saad" required />
+                  <small class="checkout-field-error" id="customer-name-error"></small>
+                </div>
+
+                <div class="checkout-field">
+                  <label for="customer-email" class="form-label">Email address</label>
+                  <input type="email" class="form-control checkout-input" id="customer-email" name="email" autocomplete="email" placeholder="you@example.com" required />
+                  <small class="checkout-field-error" id="customer-email-error"></small>
+                </div>
+
+                <div class="checkout-field">
+                  <label for="customer-phone" class="form-label">Phone number</label>
+                  <input type="tel" class="form-control checkout-input" id="customer-phone" name="phone" autocomplete="tel" placeholder="+92 300 1234567" required />
+                  <small class="checkout-field-error" id="customer-phone-error"></small>
+                </div>
+
+                <div class="checkout-field">
+                  <label for="customer-address" class="form-label">Delivery address</label>
+                  <textarea class="form-control checkout-input checkout-textarea" id="customer-address" name="address" rows="3" autocomplete="street-address" placeholder="House number, street, area, city and postal code" required></textarea>
+                  <small class="checkout-field-error" id="customer-address-error"></small>
+                </div>
+
+                <button type="submit" class="btn btn-dark rounded-pill w-100 checkout-submit-button">Validate Delivery Details</button>
+                <p class="checkout-demo-note">This is a front-end assignment demo. No payment is collected and no real order is placed.</p>
+                <div id="checkout-success" class="checkout-success" role="status" aria-live="polite" hidden></div>
+              </form>
+            </div>
+          </section>
+
+          <aside class="col-12 col-lg-5">
+            <div class="checkout-summary-card">
+              <div class="checkout-summary-heading">
+                <h2>Your order</h2>
+                <a href="cart.html">Edit bag</a>
+              </div>
+              <div id="checkout-summary-items" class="checkout-summary-items"></div>
+              <div class="cart-summary-divider"></div>
+              <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <strong id="checkout-subtotal">$0</strong>
+              </div>
+              <div class="cart-summary-line">
+                <span>Shipping</span>
+                <span class="cart-summary-muted">Calculated at checkout</span>
+              </div>
+              <div class="cart-summary-divider"></div>
+              <div class="cart-summary-line cart-total-line">
+                <span>Estimated total</span>
+                <strong id="checkout-total">$0</strong>
+              </div>
+              <p class="cart-tax-note">Shipping and taxes are not calculated in this course demo.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer text-white">
+      <div class="px-4 px-md-5 pt-5 pb-5 pb-md-4">
+        <!-- Footer Content -->
+
+        <div class="row gy-5 mt-md-4">
+          <!-- Subscription field -->
+          <div class="col-lg-6">
+            <p class="font-monospace text-uppercase mb-3 mb-md-4">
+              Subscribe to our emails
+            </p>
+            <div class="row">
+              <div class="col-12 col-md-6 col-lg-8">
+                <form class="input-group bg-white rounded-pill overflow-hidden">
+                  <input
+                    type="email"
+                    class="form-control border-0 shadow-none px-4"
+                    placeholder="Email Address"
+                  />
+                  <button
+                    class="btn border-0 fw-semibold text-uppercase small px-4"
+                    type="submit"
+                  >
+                    Sign up
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Link Column -->
+          <div class="col-lg-6">
+            <div class="row">
+              <!-- Help -->
+              <div class="col-md-3">
+                <button
+                  class="footer-toggle collapsed d-flex d-md-none justify-content-between align-item-center bg-transparent w-100 text-white text-uppercase border-0 px-0 py-3 font-monospace"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#footer-help"
+                >
+                  Help<i class="bi bi-plus-lg"></i>
+                  <i class="bi bi-dash-lg"></i>
+                </button>
+                <h2
+                  class="d-none d-md-block font-monospace text-uppercase fw-normal mb-4"
+                >
+                  Help
+                </h2>
+                <div class="collapse d-md-block" id="footer-help">
+                  <ul
+                    class="footer-links list-unstyled d-flex flex-column gap-3 small pb-3 pb-md-0 mb-0"
+                  >
+                    <li>
+                      <a href="mailto:help@allbirds.com">help@allbirds.com</a>
+                    </li>
+                    <li><a href="index.html#best-sellers">FAQ/Contact Us</a></li>
+                    <li><a href="index.html#best-sellers">Returns/Exchanges</a></li>
+                  </ul>
+                </div>
+                <hr class="d-md-none my-0" />
+              </div>
+
+              <!-- Shop -->
+              <div class="col-md-3">
+                <button
+                  class="footer-toggle collapsed d-flex d-md-none text-uppercase justify-content-between align-items-center bg-transparent text-white w-100 border-0 px-0 py-3 font-monospace"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#footer-shop"
+                >
+                  Shop <i class="bi bi-plus-lg"></i>
+                  <i class="bi bi-dash-lg"></i>
+                </button>
+                <h2
+                  class="d-none d-md-block font-monospace text-uppercase fw-normal mb-4"
+                >
+                  Shop
+                </h2>
+                <div class="d-md-block collapse" id="footer-shop">
+                  <ul
+                    class="footer-links list-unstyled d-flex flex-column small gap-3 pb-3 pb-md-0 mb-0"
+                  >
+                    <li><a href="index.html#best-sellers">Men's Shoes</a></li>
+                    <li><a href="index.html#best-sellers">Women's Shoes</a></li>
+                    <li><a href="index.html#best-sellers">Men's Apparel</a></li>
+                    <li><a href="index.html#best-sellers">Women's Apparel</a></li>
+                  </ul>
+                </div>
+                <hr class="d-md-none my-0" />
+              </div>
+              <!-- Company -->
+              <div class="col-md-6">
+                <button
+                  class="footer-toggle collapsed d-flex d-md-none text-uppercase w-100 text-white border-0 justify-content-between align-items-center bg-transparent px-0 py-3 font-monospace"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#footer-company"
+                >
+                  Company <i class="bi bi-plus-lg"></i>
+                  <i class="bi bi-dash-lg"></i>
+                </button>
+                <h2
+                  class="font-monospace fw-normal text-uppercase d-md-block d-none mb-4"
+                >
+                  Company
+                </h2>
+                <div class="collapse d-md-block" id="footer-company">
+                  <div class="row gy-3 pb-3 pb-md-0">
+                    <div class="col-md-6">
+                      <ul
+                        class="footer-links list-unstyled small d-flex flex-column gap-3 pb-md-0 mb-0"
+                      >
+                        <li><a href="index.html#best-sellers">Our Story</a></li>
+                        <li><a href="index.html#best-sellers">Our Materials</a></li>
+                        <li><a href="index.html#best-sellers">Materials &amp; Making</a></li>
+                        <li><a href="index.html#best-sellers">Shoe Care</a></li>
+                        <li><a href="index.html#best-sellers">Press</a></li>
+                        <li>
+                          <a href="index.html#best-sellers"
+                            >Allbirds Responsible Disclosure Program</a
+                          >
+                        </li>
+                        <li><a href="index.html#best-sellers">California Transparency Act</a></li>
+                        <li><a href="index.html#best-sellers">Community Offers</a></li>
+                      </ul>
+                    </div>
+                    <div class="col-md-6">
+                      <ul
+                        class="footer-links list-unstyled small d-flex flex-column gap-3 pb-md-0 mb-0"
+                      >
+                        <li><a href="index.html#best-sellers">Our Blog</a></li>
+                        <li><a href="index.html#best-sellers">Patents</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <hr class="d-md-none my-0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Follow -->
+          <div class="mt-4 mt-md-5 text-center text-md-start">
+            <p class="font-monospace text-uppercase mb-3">Follow the flock</p>
+            <div
+              class="d-flex justify-content-between justify-content-md-start gap-md-2 fs-6"
+            >
+              <a
+                href="index.html#best-sellers"
+                class="d-flex lh-1 p-2 rounded-circle border border-light text-white"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a
+                href="index.html#best-sellers"
+                class="d-flex lh-1 p-2 rounded-circle border border-light text-white"
+                ><i class="bi bi-pinterest"></i
+              ></a>
+              <a
+                href="index.html#best-sellers"
+                class="d-flex lh-1 p-2 rounded-circle border border-light text-white"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a
+                href="index.html#best-sellers"
+                class="d-flex lh-1 p-2 rounded-circle border border-light text-white"
+                ><i class="bi bi-twitter-x"></i
+              ></a>
+              <a
+                href="index.html#best-sellers"
+                class="d-flex lh-1 p-2 rounded-circle border border-light text-white"
+                ><i class="bi bi-tiktok"></i
+              ></a>
+              <a
+                href="index.html#best-sellers"
+                class="d-flex lh-1 p-2 rounded-circle border border-light text-white"
+                ><i class="bi bi-youtube"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Countries dropdown -->
+          <div class="dropdown-margin">
+            <div class="dropup text-center text-md-start">
+              <button
+                class="btn text-white border-0 p-0 small"
+                type="button"
+                data-bs-toggle="dropdown"
+              >
+                US <i class="bi bi-chevron-down"></i>
+              </button>
+              <ul class="dropdown-menu" data-bs-theme="dark">
+                <li><a class="dropdown-item" href="index.html#best-sellers">US</a></li>
+                <li><a class="dropdown-item" href="index.html#best-sellers">Canada</a></li>
+                <li><a class="dropdown-item" href="index.html#best-sellers">United Kingdom</a></li>
+              </ul>
+            </div>
+
+            <hr class="my-4" />
+
+            <div
+              class="footer-links row row-cols-2 row-cols-lg-auto justify-content-lg-between gy-3 small"
+            >
+              <div class="col">
+                &copy;2026 Allbirds Clone. All Rights Reserved
+              </div>
+              <div class="col"><a href="index.html#best-sellers">Refund policy</a></div>
+              <div class="col"><a href="index.html#best-sellers">Privacy policy</a></div>
+              <div class="col"><a href="index.html#best-sellers">Terms of service</a></div>
+              <div class="col"><a href="index.html#best-sellers">Shipping policy</a></div>
+              <div class="col">
+                <a href="index.html#best-sellers">Do Not Sell My Personal Information</a>
+              </div>
+              <div class="col"><a href="index.html#best-sellers">California Transparency Act</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js" defer></script>
+    <script src="checkout.js" defer></script>
+  </body>
+</html>
