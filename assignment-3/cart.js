@@ -14,7 +14,7 @@ function readCart() {
 
 let cartPageItems = readCart();
 
-function saveCart() {
+function saveCartPageItems() {
   localStorage.setItem(CART_PAGE_STORAGE_KEY, JSON.stringify(cartPageItems));
 }
 
@@ -128,7 +128,7 @@ function updateCartItem(productId, size, action) {
     cartPageItems[itemIndex].quantity = Math.max(1, cartPageItems[itemIndex].quantity - 1);
   }
 
-  saveCart();
+  saveCartPageItems();
   renderCart();
 }
 
