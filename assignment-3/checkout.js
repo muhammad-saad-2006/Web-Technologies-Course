@@ -1,9 +1,9 @@
 // Assignment 3: checkout summary and regular-expression validation
-const CART_STORAGE_KEY = "allbirds-assignment-3-cart";
+const CHECKOUT_STORAGE_KEY = "allbirds-assignment-3-cart";
 
 function readCheckoutCart() {
   try {
-    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    const saved = JSON.parse(localStorage.getItem(CHECKOUT_STORAGE_KEY) || "[]");
     return Array.isArray(saved) ? saved : [];
   } catch (error) {
     console.warn("Could not read the saved shopping bag.", error);

@@ -1,10 +1,10 @@
 // Assignment 3: shopping bag page
-const CART_STORAGE_KEY = "allbirds-assignment-3-cart";
+const CART_PAGE_STORAGE_KEY = "allbirds-assignment-3-cart";
 const FREE_SHIPPING_THRESHOLD = 100;
 
 function readCart() {
   try {
-    const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    const saved = JSON.parse(localStorage.getItem(CART_PAGE_STORAGE_KEY) || "[]");
     return Array.isArray(saved) ? saved : [];
   } catch (error) {
     console.warn("Could not read the saved shopping bag.", error);
@@ -15,7 +15,7 @@ function readCart() {
 let cart = readCart();
 
 function saveCart() {
-  localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+  localStorage.setItem(CART_PAGE_STORAGE_KEY, JSON.stringify(cart));
 }
 
 function escapeCartHTML(value) {
