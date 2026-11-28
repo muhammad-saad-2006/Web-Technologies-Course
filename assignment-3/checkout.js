@@ -76,8 +76,8 @@ const fieldValidators = {
     message: "Enter a valid phone number with 10 to 15 digits."
   },
   "customer-address": {
-    validate: (value) => value.trim().length >= 8,
-    message: "Enter a complete delivery address (at least 8 characters)."
+    validate: (value) => /^(?=.*[\\p{L}0-9])[\\s\\S]{8,}$/u.test(value.trim()),
+    message: "Enter a complete delivery address with at least 8 characters."
   }
 };
 
