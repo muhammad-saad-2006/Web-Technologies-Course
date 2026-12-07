@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lab 4 demonstration - fetch product data from an Express API endpoint.">
+  <title>Lab 4 - Products API</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">JavaScript and Backend Lab</p>
+        <h1>Products API</h1>
+        <p class="intro">This page requests product data from the Express endpoint and renders the returned JSON in the browser.</p>
+      </div>
+      <span class="lab-tag">LAB 04</span>
+    </header>
+
+    <section class="api-status" aria-live="polite">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-message">Connecting to the products API...</span>
+      <a href="/api/products" target="_blank" rel="noopener noreferrer">View raw JSON</a>
+    </section>
+
+    <section class="products-section" aria-labelledby="products-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GET /api/products</p>
+          <h2 id="products-heading">Available products</h2>
+        </div>
+        <span class="result-count" id="result-count">0 products</span>
+      </div>
+
+      <div class="product-grid" id="product-list">
+        <p class="loading-message">Loading products from the server...</p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Lab 4 - Your First API Endpoint</span>
+      <span>Express · Fetch API · JSON</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "lab-4-first-api-endpoint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab 4 - first Express API endpoint returning a hardcoded product list",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
