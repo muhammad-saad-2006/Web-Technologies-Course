@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lab 3 drill: filter ten hardcoded product names as the user types.">
+  <title>Lab 3 - Live Product Search</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f1eee7; color: #242424; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px 18px; display: grid; place-items: center; }
+    .shell { width: min(760px, 100%); }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .brand { font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .lab-label { color: #77736c; font-size: .78rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tabs a { color: #49463f; text-decoration: none; border: 1px solid #d5d0c6; border-radius: 999px; padding: 9px 14px; font-size: .82rem; }
+    .tabs a[aria-current="page"] { color: white; background: #242424; border-color: #242424; }
+    .card { background: #fff; border: 1px solid #e0ddd6; border-radius: 22px; padding: clamp(24px, 5vw, 46px); box-shadow: 0 18px 50px rgb(38 34 28 / 6%); }
+    .eyebrow { margin: 0 0 10px; color: #77736c; letter-spacing: .15em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; font-weight: 600; letter-spacing: -.045em; }
+    .intro { margin: 14px 0 28px; color: #6b675f; line-height: 1.65; max-width: 540px; }
+    .search-label { display: block; margin-bottom: 8px; font-size: .83rem; font-weight: 700; }
+    #product-search { width: 100%; padding: 15px 16px; border: 1px solid #bcb7ad; border-radius: 11px; background: #fff; color: #242424; font: inherit; font-size: .95rem; }
+    #product-search:focus { outline: 3px solid rgb(154 136 102 / 28%); border-color: #8b7959; }
+    .results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 10px; }
+    .results-head h2 { margin: 0; font-size: .85rem; }
+    #result-count { color: #77736c; font-size: .78rem; }
+    #product-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; list-style: none; }
+    #product-list li { padding: 13px 14px; border: 1px solid #e6e2da; border-radius: 10px; background: #faf9f6; font-size: .86rem; }
+    #empty-state { margin: 0; padding: 22px 12px; color: #8c3b33; text-align: center; border: 1px dashed #d7c9c4; border-radius: 10px; }
+    .footer { margin-top: 18px; color: #8a857c; font-size: .75rem; text-align: center; }
+    @media (max-width: 520px) { #product-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline"><span class="brand">JavaScript Lab 03</span><span class="lab-label">Lectures 11-14 · Drill 02</span></div>
+    <nav class="tabs" aria-label="Lab exercises">
+      <a href="quantity-stepper.html">01 · Quantity</a>
+      <a href="live-search.html" aria-current="page">02 · Live Search</a>
+      <a href="email-validation.html">03 · Email Check</a>
+    </nav>
+    <section class="card" aria-labelledby="page-title">
+      <p class="eyebrow">DOM and Event Handling</p>
+      <h1 id="page-title">Live product search</h1>
+      <p class="intro">Type a product name or part of a name. The list filters instantly as you type, without reloading the page.</p>
+      <label class="search-label" for="product-search">Search products</label>
+      <input id="product-search" type="search" placeholder="Try: runner, wool, tree..." autocomplete="off" aria-describedby="result-count">
+      <div class="results-head">
+        <h2>Product list</h2>
+        <span id="result-count" aria-live="polite">10 products</span>
+      </div>
+      <ul id="product-list" aria-label="Matching products"></ul>
+      <p id="empty-state" hidden>No products match your search. Try a different word.</p>
+    </section>
+    <p class="footer">Lab 3 · Drill 2 of 3 · Plain HTML, CSS and JavaScript</p>
+  </main>
+  <script>
+    // The ten product names are hardcoded as required by the lab drill.
+    const products = [
+      "Wool Runner",
+      "Tree Runner",
+      "Wool Runner Mizzle",
+      "Tree Dasher 2",
+      "Wool Piper",
+      "Tree Lounger",
+      "Wool Cruiser",
+      "Tree Breezer",
+      "Canvas Cruiser",
+      "Runner NZ Slip On"
+    ];
+
+    const searchInput = document.getElementById("product-search");
+    const productList = document.getElementById("product-list");
+    const resultCount = document.getElementById("result-count");
+    const emptyState = document.getElementById("empty-state");
+
+    // Render only the product names that match the current search text.
+    function renderProducts(searchText = "") {
+      const query = searchText.trim().toLowerCase();
+      const filteredProducts = products.filter((product) =>
+        product.toLowerCase().includes(query)
+      );
+
+      productList.replaceChildren();
+      filteredProducts.forEach((product) => {
+        const item = document.createElement("li");
+        item.textContent = product;
+        productList.appendChild(item);
+      });
+
+      resultCount.textContent = \`\${filteredProducts.length} of \${products.length} products\`;
+      emptyState.hidden = filteredProducts.length !== 0;
+    }
+
+    // The input event fires on every change, so no submit or page reload is needed.
+    searchInput.addEventListener("input", (event) => {
+      renderProducts(event.target.value);
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>

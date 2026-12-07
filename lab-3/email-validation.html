@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lab 3 drill: validate a single email field in real time with a regular expression.">
+  <title>Lab 3 - Email Validation</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f1eee7; color: #242424; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px 18px; display: grid; place-items: center; }
+    .shell { width: min(760px, 100%); }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .brand { font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .lab-label { color: #77736c; font-size: .78rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tabs a { color: #49463f; text-decoration: none; border: 1px solid #d5d0c6; border-radius: 999px; padding: 9px 14px; font-size: .82rem; }
+    .tabs a[aria-current="page"] { color: white; background: #242424; border-color: #242424; }
+    .card { background: #fff; border: 1px solid #e0ddd6; border-radius: 22px; padding: clamp(24px, 5vw, 46px); box-shadow: 0 18px 50px rgb(38 34 28 / 6%); }
+    .eyebrow { margin: 0 0 10px; color: #77736c; letter-spacing: .15em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; font-weight: 600; letter-spacing: -.045em; }
+    .intro { margin: 14px 0 32px; color: #6b675f; line-height: 1.65; max-width: 540px; }
+    .field-panel { padding: 26px; border-radius: 16px; background: #f7f5f0; border: 1px solid #e7e3da; }
+    label { display: block; margin-bottom: 9px; font-size: .84rem; font-weight: 700; }
+    #email-input { width: 100%; padding: 15px 16px; border: 1px solid #bcb7ad; border-radius: 11px; background: white; color: #242424; font: inherit; font-size: .95rem; }
+    #email-input:focus { outline: 3px solid rgb(154 136 102 / 28%); border-color: #8b7959; }
+    #email-input.is-valid { border-color: #16834b; }
+    #email-input.is-invalid { border-color: #c13932; }
+    #email-feedback { display: flex; align-items: flex-start; gap: 9px; min-height: 26px; margin: 13px 0 0; font-size: .86rem; line-height: 1.45; }
+    #email-feedback .icon { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; font-weight: 700; }
+    #email-feedback.neutral { color: #77736c; }
+    #email-feedback.valid { color: #137a43; }
+    #email-feedback.valid .icon { background: #dff3e7; }
+    #email-feedback.invalid { color: #b42e28; }
+    #email-feedback.invalid .icon { background: #f9e3e0; }
+    .hint { margin: 16px 0 0; color: #77736c; font-size: .8rem; }
+    .footer { margin-top: 18px; color: #8a857c; font-size: .75rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline"><span class="brand">JavaScript Lab 03</span><span class="lab-label">Lectures 11-14 · Drill 03</span></div>
+    <nav class="tabs" aria-label="Lab exercises">
+      <a href="quantity-stepper.html">01 · Quantity</a>
+      <a href="live-search.html">02 · Live Search</a>
+      <a href="email-validation.html" aria-current="page">03 · Email Check</a>
+    </nav>
+    <section class="card" aria-labelledby="page-title">
+      <p class="eyebrow">DOM and Event Handling</p>
+      <h1 id="page-title">Email validation</h1>
+      <p class="intro">Enter an email address to check its format. A regular expression validates the value and the message updates as you type.</p>
+      <div class="field-panel">
+        <label for="email-input">Email address</label>
+        <input id="email-input" type="text" inputmode="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-feedback">
+        <p id="email-feedback" class="neutral" role="status" aria-live="polite">
+          <span class="icon" aria-hidden="true">i</span>
+          <span id="feedback-text">Enter your email address to validate it.</span>
+        </p>
+        <p class="hint">Example of a valid format: student@example.com</p>
+      </div>
+    </section>
+    <p class="footer">Lab 3 · Drill 3 of 3 · Plain HTML, CSS and JavaScript</p>
+  </main>
+  <script>
+    const emailInput = document.getElementById("email-input");
+    const emailFeedback = document.getElementById("email-feedback");
+    const feedbackText = document.getElementById("feedback-text");
+
+    // A simple regular expression for checking a standard email format.
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+    function validateEmail() {
+      const email = emailInput.value.trim();
+
+      // Keep the initial state neutral until the user enters something.
+      if (email === "") {
+        emailInput.classList.remove("is-valid", "is-invalid");
+        emailFeedback.className = "neutral";
+        emailFeedback.querySelector(".icon").textContent = "i";
+        feedbackText.textContent = "Enter your email address to validate it.";
+        emailInput.setAttribute("aria-invalid", "false");
+        return;
+      }
+
+      if (emailPattern.test(email)) {
+        emailInput.classList.add("is-valid");
+        emailInput.classList.remove("is-invalid");
+        emailFeedback.className = "valid";
+        emailFeedback.querySelector(".icon").textContent = "✓";
+        feedbackText.textContent = "Valid email address format.";
+        emailInput.setAttribute("aria-invalid", "false");
+      } else {
+        emailInput.classList.add("is-invalid");
+        emailInput.classList.remove("is-valid");
+        emailFeedback.className = "invalid";
+        emailFeedback.querySelector(".icon").textContent = "!";
+        feedbackText.textContent = "Please enter a valid email address (example: name@example.com).";
+        emailInput.setAttribute("aria-invalid", "true");
+      }
+    }
+
+    // Validate after every keystroke without submitting or reloading the page.
+    emailInput.addEventListener("input", validateEmail);
+  </script>
+</body>
+</html>

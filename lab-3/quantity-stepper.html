@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lab 3 drill: a JavaScript quantity stepper that never goes below one.">
+  <title>Lab 3 - Quantity Stepper</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; background: #f1eee7; color: #242424; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px 18px; display: grid; place-items: center; }
+    .shell { width: min(760px, 100%); }
+    .topline { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    .brand { font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .lab-label { color: #77736c; font-size: .78rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tabs a { color: #49463f; text-decoration: none; border: 1px solid #d5d0c6; border-radius: 999px; padding: 9px 14px; font-size: .82rem; }
+    .tabs a[aria-current="page"] { color: white; background: #242424; border-color: #242424; }
+    .card { background: #fff; border: 1px solid #e0ddd6; border-radius: 22px; padding: clamp(24px, 5vw, 46px); box-shadow: 0 18px 50px rgb(38 34 28 / 6%); }
+    .eyebrow { margin: 0 0 10px; color: #77736c; letter-spacing: .15em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.06; font-weight: 600; letter-spacing: -.045em; }
+    .intro { margin: 14px 0 32px; color: #6b675f; line-height: 1.65; max-width: 540px; }
+    .demo { padding: 26px; border-radius: 16px; background: #f7f5f0; border: 1px solid #e7e3da; }
+    .demo-label { margin: 0 0 16px; font-size: .84rem; font-weight: 700; }
+    .stepper { display: flex; align-items: center; gap: 16px; }
+    .stepper button { width: 48px; height: 48px; border: 1px solid #bcb7ad; background: white; color: #242424; border-radius: 50%; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .stepper button:hover:not(:disabled) { background: #242424; color: white; border-color: #242424; }
+    .stepper button:focus-visible, .tabs a:focus-visible { outline: 3px solid #9a8866; outline-offset: 3px; }
+    .stepper button:disabled { opacity: .35; cursor: not-allowed; }
+    #quantity-value { display: inline-grid; place-items: center; min-width: 54px; font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hint { margin: 16px 0 0; color: #77736c; font-size: .8rem; }
+    .footer { margin-top: 18px; color: #8a857c; font-size: .75rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline"><span class="brand">JavaScript Lab 03</span><span class="lab-label">Lectures 11-14 · Drill 01</span></div>
+    <nav class="tabs" aria-label="Lab exercises">
+      <a href="quantity-stepper.html" aria-current="page">01 · Quantity</a>
+      <a href="live-search.html">02 · Live Search</a>
+      <a href="email-validation.html">03 · Email Check</a>
+    </nav>
+    <section class="card" aria-labelledby="page-title">
+      <p class="eyebrow">DOM and Event Handling</p>
+      <h1 id="page-title">Quantity stepper</h1>
+      <p class="intro">Use the plus and minus buttons to change the quantity. The value updates immediately and can never go below one.</p>
+      <div class="demo">
+        <p class="demo-label">Choose quantity</p>
+        <div class="stepper">
+          <button id="decrease-button" type="button" aria-label="Decrease quantity" disabled>-</button>
+          <output id="quantity-value" aria-live="polite" aria-atomic="true">1</output>
+          <button id="increase-button" type="button" aria-label="Increase quantity">+</button>
+        </div>
+        <p class="hint" id="stepper-hint">Minimum quantity: 1</p>
+      </div>
+    </section>
+    <p class="footer">Lab 3 · Drill 1 of 3 · Plain HTML, CSS and JavaScript</p>
+  </main>
+  <script>
+    // Keep the quantity in JavaScript state, beginning at one.
+    let quantity = 1;
+
+    const quantityValue = document.getElementById("quantity-value");
+    const decreaseButton = document.getElementById("decrease-button");
+    const increaseButton = document.getElementById("increase-button");
+    const stepperHint = document.getElementById("stepper-hint");
+
+    // Update the displayed number and disable minus at the minimum.
+    function updateQuantity() {
+      quantityValue.textContent = quantity;
+      decreaseButton.disabled = quantity === 1;
+      stepperHint.textContent = quantity === 1
+        ? "Minimum quantity: 1"
+        : \`Current quantity: \${quantity}\`;
+    }
+
+    decreaseButton.addEventListener("click", () => {
+      if (quantity > 1) {
+        quantity -= 1;
+        updateQuantity();
+      }
+    });
+
+    increaseButton.addEventListener("click", () => {
+      quantity += 1;
+      updateQuantity();
+    });
+
+    updateQuantity();
+  </script>
+</body>
+</html>
