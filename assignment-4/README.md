@@ -4,19 +4,28 @@
 **Reference site note:** Same reference site as Assignment 2.  
 **Frontend:** EJS templates, CSS and plain browser JavaScript  
 **Backend:** Node.js and Express  
-**Database:** MongoDB with Mongoose
+**Database:** Local MongoDB with Mongoose
 
-This assignment extends the Allbirds storefront from Assignment 3 with a real REST API, MongoDB-backed products, user accounts and authenticated orders.
+This assignment extends the Allbirds storefront from Assignment 3 with a REST API, MongoDB-backed products, user accounts and authenticated orders.
 
 ## Project structure
 
-- `server/` contains the Express application, database configuration, models, middleware, API routes and setup instructions.
+- `server/` contains the Express application, database configuration, models, middleware, API routes and backend setup instructions.
 - `frontend/views/` contains EJS page templates and reusable partials.
 - `frontend/public/` contains CSS, browser JavaScript and images.
 
-## Development status
+## Development progress
 
-The initial Express/EJS foundation and API health-check are being prepared first. Product database integration, registration, login, protected order creation, frontend migration and final evidence will be added in subsequent implementation stages.
+- [x] Express server and EJS view configuration
+- [x] Request-logging middleware
+- [x] Local MongoDB connection using Mongoose
+- [x] Server starts only after MongoDB connects
+- [x] API health endpoint reports database connection status
+- [ ] Product model, seeder and product API endpoints
+- [ ] User registration, login and session authentication
+- [ ] Authenticated order creation
+- [ ] Complete Assignment 3 frontend migration and integration
+- [ ] Final testing, screenshots and completion PDF
 
 See [server/README.md](server/README.md) for backend setup instructions.
 

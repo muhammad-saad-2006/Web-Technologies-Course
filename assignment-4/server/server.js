@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 
+const connectDB = require("./config/db");
 const logger = require("./middlewares/logger");
 const pageRoutes = require("./routes");
 const apiRoutes = require("./routes/api");
@@ -63,6 +64,19 @@ app.use((error, req, res, next) => {
   return res.status(500).send("Something went wrong.");
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+// Connect to MongoDB first. Only start accepting HTTP requests after
+// the database connection has succeeded.
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server running at http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("Unable to start the application:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

@@ -1,12 +1,19 @@
 const express = require("express");
+const mongoose = require("mongoose");
 
 const router = express.Router();
 
-// Temporary health-check endpoint used to verify that the API is running.
+// Report whether both the Express API and MongoDB connection are ready.
 router.get("/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Assignment 4 API is running"
+  const databaseConnected = mongoose.connection.readyState === 1;
+
+  return res.status(databaseConnected ? 200 : 503).json({
+    success: databaseConnected,
+    server: "running",
+    database: databaseConnected ? "connected" : "disconnected",
+    message: databaseConnected
+      ? "Assignment 4 API and MongoDB are ready"
+      : "API is running but MongoDB is not connected"
   });
 });
 
