@@ -3,10 +3,10 @@ const mongoose = require("mongoose");
 
 const productRoutes = require("./products");
 const authRoutes = require("./auth");
+const orderRoutes = require("./orders");
 
 const router = express.Router();
 
-// Report whether both the Express API and MongoDB connection are ready.
 router.get("/health", (req, res) => {
   const databaseConnected = mongoose.connection.readyState === 1;
 
@@ -20,8 +20,8 @@ router.get("/health", (req, res) => {
   });
 });
 
-// Mount each feature's routes under its own URL prefix.
 router.use("/products", productRoutes);
 router.use("/auth", authRoutes);
+router.use("/orders", orderRoutes);
 
 module.exports = router;

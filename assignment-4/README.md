@@ -29,11 +29,13 @@ This assignment extends the Allbirds storefront from Assignment 3 with a REST AP
 - [x] Password hashing with bcrypt
 - [x] Session middleware and protected authentication route
 - [x] Registration, login, current-user and logout API routes
-- [ ] Authenticated order creation
+- [x] Order Mongoose model
+- [x] Protected order creation using current MongoDB product prices
+- [x] Protected endpoint for the current user's order history
 - [ ] Complete Assignment 3 frontend migration and integration
 - [ ] Final testing, screenshots and completion PDF
 
-See [server/README.md](server/README.md) for backend setup, authentication details and API examples.
+See [server/README.md](server/README.md) for backend setup, authentication, order details and API examples.
 
 ## Current API endpoints
 
@@ -49,4 +51,9 @@ See [server/README.md](server/README.md) for backend setup, authentication detai
 - `GET /api/auth/me` (protected)
 - `POST /api/auth/logout`
 
-Order creation and the migrated storefront will be added in the next implementation stages.
+### Orders
+
+- `POST /api/orders` (protected)
+- `GET /api/orders/my` (protected)
+
+Order creation stores the authenticated user's ID, validates products and size options, and calculates prices using MongoDB product records. The endpoint records an order for coursework demonstration; it does not process payment.

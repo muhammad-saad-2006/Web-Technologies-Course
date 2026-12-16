@@ -13,7 +13,7 @@ The expected local database is:
 
 `mongodb://127.0.0.1:27017/allbirds`
 
-MongoDB creates the `allbirds` database automatically when the first documents are inserted. The `products` collection is created when the product seeder runs. The `users` collection is created when the first account is registered.
+MongoDB creates the `allbirds` database automatically when the first documents are inserted. The `products` collection is created when the product seeder runs. The `users` collection is created when the first account is registered. The `orders` collection is created when the first order is saved.
 
 ## Install and environment setup
 
@@ -77,26 +77,37 @@ All authentication endpoints use JSON request and response bodies. Passwords are
 - `GET /api/auth/me` — protected example route. Returns the signed-in user's public details, or HTTP `401` when not signed in.
 - `POST /api/auth/logout` — destroy the current session.
 
-Example registration request:
+## Order API endpoints
+
+Orders are associated with the currently authenticated user.
+
+- `POST /api/orders` — create an order. Requires a signed-in user and an `items` array. Returns HTTP `201` when created.
+- `GET /api/orders/my` — retrieve the signed-in user's own orders. Returns HTTP `200`; returns `401` if the request is not authenticated.
+
+Example request body for `POST /api/orders`:
 
 ```json
 {
-  "name": "Demo Student",
-  "email": "student@example.com",
-  "password": "DemoPass123!"
+  "items": [
+    {
+      "productId": "mens-cruiser",
+      "quantity": 1,
+      "size": "10"
+    },
+    {
+      "productId": "womens-canvas-cruiser",
+      "quantity": 2,
+      "size": "7"
+    }
+  ]
 }
 ```
 
-Example login request:
+The server validates every product slug and quantity, checks shoe sizes against the product's allowed sizes, and retrieves the current prices from MongoDB. Any price sent by the browser is ignored. The user ID is taken from the authenticated session, not from the request body.
 
-```json
-{
-  "email": "student@example.com",
-  "password": "DemoPass123!"
-}
-```
+The stored order contains a reference to the product, plus a snapshot of the product name, slug, image and unit price at the time of purchase. The server calculates line totals and the order subtotal.
 
-Use the same browser session or an API client that retains cookies when testing `/api/auth/me` after registration or login.
+This coursework endpoint stores an order record only. It does not process payment, calculate shipping or contact a delivery service.
 
 ## Session notes
 
@@ -109,11 +120,13 @@ For this local coursework setup, Express uses its default in-memory session stor
 - `config/db.js` — connection to MongoDB.
 - `models/Product.js` — product document schema.
 - `models/User.js` — user schema and password hashing.
+- `models/Order.js` — order schema and product purchase snapshots.
 - `middlewares/auth.js` — session authentication middleware.
 - `data/products.js` — the initial eight product records copied from Assignment 3.
 - `seed.js` — inserts or updates starter products in MongoDB.
 - `routes/api/index.js` — combines and mounts API route modules.
 - `routes/api/products.js` — product list and single-product endpoints.
 - `routes/api/auth.js` — registration, login, current-user and logout endpoints.
+- `routes/api/orders.js` — protected order creation and current-user order history.
 
 Do not commit `.env` or `node_modules/`.
