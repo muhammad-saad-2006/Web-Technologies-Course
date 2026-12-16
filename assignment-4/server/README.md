@@ -61,7 +61,7 @@ This inserts or updates the eight starter products in MongoDB using their unique
 - `GET /api/auth/me` — protected current-user endpoint.
 - `POST /api/auth/logout` — destroy session.
 
-Passwords are hashed with bcrypt. Sessions use a signed, HTTP-only cookie. Express's default in-memory session store is used for this local coursework project; sessions are cleared when the server restarts and the MemoryStore is not suitable for production.
+New account passwords must be at least 8 characters and include uppercase, lowercase, number and special character. The browser displays live validation hints, and the server enforces the same policy. Passwords are hashed with bcrypt. Sessions use a signed, HTTP-only cookie. Express's default in-memory session store is used for this local coursework project; sessions are cleared when the server restarts and the MemoryStore is not suitable for production.
 
 ## Order API
 

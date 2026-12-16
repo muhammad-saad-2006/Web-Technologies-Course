@@ -1,31 +1,49 @@
-<%- include("../partials/header", { pageTitle: "Log In | Allbirds" }) %>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in to your Allbirds account.">
+  <title>Log In | Allbirds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-standalone">
+  <main class="auth-page">
+    <div class="container">
+      <section class="auth-card">
+        <p class="auth-eyebrow">WELCOME BACK</p>
+        <h1>Log in</h1>
+        <p class="auth-intro">Sign in to continue to your Allbirds account.</p>
 
-<main class="auth-page py-5">
-  <div class="container">
-    <section class="auth-card">
-      <p class="auth-eyebrow">WELCOME BACK</p>
-      <h1>Log in</h1>
-      <p class="auth-intro">Sign in to continue to your Allbirds account.</p>
-      <form id="login-form" novalidate>
-        <div class="mb-3">
-          <label class="form-label" for="login-email">Email address</label>
-          <input class="form-control auth-input" id="login-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="mb-3">
-          <label class="form-label" for="login-password">Password</label>
-          <input class="form-control auth-input" id="login-password" name="password" type="password" autocomplete="current-password" required>
-        </div>
-        <div id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></div>
-        <button class="btn btn-dark rounded-pill w-100 auth-submit" type="submit">Log In</button>
-      </form>
-      <p class="auth-switch">New to Allbirds? <a href="/register">Create an account</a></p>
-    </section>
-  </div>
-</main>
+        <form id="login-form" novalidate>
+          <div class="auth-field">
+            <label class="form-label" for="login-email">Email address</label>
+            <input class="form-control auth-input" id="login-email" name="email" type="email" autocomplete="email" aria-describedby="login-email-error" required>
+            <div class="field-error" id="login-email-error" aria-live="polite"></div>
+          </div>
 
-<%- include("../partials/footer") %>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/js/script.js" defer></script>
-<script src="/js/auth.js" defer></script>
+          <div class="auth-field">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="password-input-wrap">
+              <input class="form-control auth-input" id="login-password" name="password" type="password" autocomplete="current-password" aria-describedby="login-password-error" required>
+              <button class="password-toggle" type="button" data-password-toggle data-target="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <div class="field-error" id="login-password-error" aria-live="polite"></div>
+          </div>
+
+          <div id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></div>
+          <button class="btn btn-dark rounded-pill w-100 auth-submit" type="submit">Log In</button>
+        </form>
+
+        <p class="auth-switch">New to Allbirds? <a href="/register">Create an account</a></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/auth.js" defer></script>
 </body>
 </html>

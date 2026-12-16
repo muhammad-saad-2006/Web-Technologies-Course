@@ -6,7 +6,14 @@ const requireAuth = require("../../middlewares/auth");
 const router = express.Router();
 
 const isValidEmail = (email) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+const isStrongPassword = (password) =>
+  password.length >= 8 &&
+  /[A-Z]/.test(password) &&
+  /[a-z]/.test(password) &&
+  /[0-9]/.test(password) &&
+  /[^A-Za-z0-9\s]/.test(password);
 
 const publicUser = (user) => ({
   id: user._id.toString(),
@@ -31,7 +38,8 @@ const saveSession = (req) =>
   });
 
 // POST /api/auth/register
-// Create an account, hash its password through the User model, and sign it in.
+// Validate the new account, hash its password through the User model,
+// and create an authenticated session.
 router.post("/register", async (req, res, next) => {
   try {
     const name =
@@ -57,10 +65,11 @@ router.post("/register", async (req, res, next) => {
       });
     }
 
-    if (password.length < 8) {
+    if (!isStrongPassword(password)) {
       return res.status(400).json({
         success: false,
-        message: "Password must contain at least 8 characters."
+        message:
+          "Password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number and a special character."
       });
     }
 
@@ -75,7 +84,6 @@ router.post("/register", async (req, res, next) => {
 
     const user = await User.create({ name, email, password });
 
-    // Renew the session ID after authentication to reduce session-fixation risk.
     await regenerateSession(req);
     req.session.userId = user._id.toString();
     req.session.user = publicUser(user);
@@ -87,8 +95,6 @@ router.post("/register", async (req, res, next) => {
       user: req.session.user
     });
   } catch (error) {
-    // A unique index also protects against two requests registering the
-    // same email at nearly the same time.
     if (error.code === 11000) {
       return res.status(409).json({
         success: false,
@@ -101,7 +107,7 @@ router.post("/register", async (req, res, next) => {
 });
 
 // POST /api/auth/login
-// Verify the password and create an authenticated session.
+// Existing accounts can sign in with their original password.
 router.post("/login", async (req, res, next) => {
   try {
     const email =
@@ -142,8 +148,7 @@ router.post("/login", async (req, res, next) => {
   }
 });
 
-// GET /api/auth/me
-// This protected route is a simple way to confirm that the session works.
+// GET /api/auth/me — protected current-user endpoint.
 router.get("/me", requireAuth, (req, res) => {
   return res.status(200).json({
     success: true,

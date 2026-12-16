@@ -23,6 +23,10 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       minlength: 8,
+      match: [
+        /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{8,}$/,
+        "Password must include uppercase, lowercase, number and special character."
+      ],
       select: false
     }
   },
