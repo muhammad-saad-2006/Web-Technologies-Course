@@ -4,7 +4,7 @@
 **Reference site note:** Same reference site as Assignment 2.  
 **Frontend:** EJS templates, CSS and plain browser JavaScript  
 **Backend:** Node.js and Express  
-**Database:** Local MongoDB with Mongoose
+**Database:** Local MongoDB database named `allbirds`, accessed with Mongoose
 
 This assignment extends the Allbirds storefront from Assignment 3 with a REST API, MongoDB-backed products, user accounts and authenticated orders.
 
