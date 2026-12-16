@@ -1,0 +1,18 @@
+<%- include("partials/header", { pageTitle: pageTitle }) %>
+
+<section class="intro">
+  <p class="eyebrow">Web Technologies · Assignment 4</p>
+  <h1>A real backend for the Allbirds storefront</h1>
+  <p class="intro-copy">
+    This page is rendered with EJS. Product data will be requested from the
+    Express REST API and stored in MongoDB.
+  </p>
+
+  <div class="check-panel">
+    <h2>API connection check</h2>
+    <p id="api-status" role="status">Not checked yet.</p>
+    <button id="check-api-button" type="button">Check API</button>
+  </div>
+</section>
+
+<%- include("partials/footer") %>
