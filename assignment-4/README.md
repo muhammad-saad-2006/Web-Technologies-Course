@@ -25,16 +25,28 @@ This assignment extends the Allbirds storefront from Assignment 3 with a REST AP
 - [x] Repeat-safe seeder for the eight Assignment 3 products
 - [x] `GET /api/products` product-list endpoint
 - [x] `GET /api/products/:id` single-product endpoint
-- [ ] User registration, login and session authentication
+- [x] User Mongoose model
+- [x] Password hashing with bcrypt
+- [x] Session middleware and protected authentication route
+- [x] Registration, login, current-user and logout API routes
 - [ ] Authenticated order creation
 - [ ] Complete Assignment 3 frontend migration and integration
 - [ ] Final testing, screenshots and completion PDF
 
-See [server/README.md](server/README.md) for backend setup and API details.
+See [server/README.md](server/README.md) for backend setup, authentication details and API examples.
 
-## Current product API endpoints
+## Current API endpoints
+
+### Products
 
 - `GET /api/products`
 - `GET /api/products/:id`
 
-The remaining required endpoints will be added in the authentication and orders stages.
+### Authentication
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me` (protected)
+- `POST /api/auth/logout`
+
+Order creation and the migrated storefront will be added in the next implementation stages.

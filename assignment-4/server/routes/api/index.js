@@ -2,6 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 
 const productRoutes = require("./products");
+const authRoutes = require("./auth");
 
 const router = express.Router();
 
@@ -19,7 +20,8 @@ router.get("/health", (req, res) => {
   });
 });
 
-// Mount the product endpoints below /api/products.
+// Mount each feature's routes under its own URL prefix.
 router.use("/products", productRoutes);
+router.use("/auth", authRoutes);
 
 module.exports = router;
