@@ -9,7 +9,6 @@ const router = express.Router();
 
 router.get("/health", (req, res) => {
   const databaseConnected = mongoose.connection.readyState === 1;
-
   return res.status(databaseConnected ? 200 : 503).json({
     success: databaseConnected,
     server: "running",

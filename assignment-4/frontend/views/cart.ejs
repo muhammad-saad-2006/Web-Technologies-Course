@@ -1,0 +1,81 @@
+<%- include("partials/header", { pageTitle: "Shopping Bag | Allbirds" }) %>
+
+<main class="cart-page">
+      <div class="container">
+        <nav class="cart-breadcrumb small" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Shopping Bag</span>
+        </nav>
+
+        <div class="cart-heading-row">
+          <div>
+            <p class="cart-eyebrow">ALLBIRDS</p>
+            <h1 class="cart-page-title">Your Shopping Bag <span class="cart-heading-count" id="cart-item-count">0</span></h1>
+          </div>
+          <a class="cart-continue-link" href="/#best-sellers">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Continue shopping
+          </a>
+        </div>
+
+        <section class="cart-shipping-panel" aria-live="polite">
+          <div class="cart-shipping-copy">
+            <i class="bi bi-box-seam" aria-hidden="true"></i>
+            <p id="cart-shipping-message">Add items to your bag to see your shipping progress.</p>
+          </div>
+          <div class="cart-shipping-track" role="progressbar" aria-label="Free shipping progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="cart-shipping-progress"></span>
+          </div>
+        </section>
+
+        <section id="cart-empty-state" class="cart-empty-state" hidden>
+          <div class="cart-empty-icon"><i class="bi bi-bag" aria-hidden="true"></i></div>
+          <p class="cart-eyebrow">NOTHING IN YOUR BAG YET</p>
+          <h2>Your next favorite pair is waiting.</h2>
+          <p>Take a look at our Best Sellers and find something you'll love.</p>
+          <a href="/#best-sellers" class="btn btn-dark rounded-pill cart-shop-button">Shop Best Sellers</a>
+        </section>
+
+        <div class="row g-4 g-xl-5 cart-layout" id="cart-content">
+          <section class="col-12 col-lg-8" aria-label="Items in your shopping bag">
+            <div class="cart-items-heading">
+              <h2>Items in your bag</h2>
+              <span id="cart-items-label">0 items</span>
+            </div>
+            <div id="cart-item-list" class="cart-item-list"></div>
+          </section>
+
+          <aside class="col-12 col-lg-4">
+            <div class="cart-summary-card">
+              <h2>Order Summary</h2>
+              <div class="cart-summary-line">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">$0</strong>
+              </div>
+              <div class="cart-summary-line">
+                <span>Shipping</span>
+                <span class="cart-summary-muted">Calculated at checkout</span>
+              </div>
+              <div class="cart-summary-divider"></div>
+              <div class="cart-summary-line cart-total-line">
+                <span>Estimated total</span>
+                <strong id="cart-estimated-total">$0</strong>
+              </div>
+              <p class="cart-tax-note">Shipping and taxes are not calculated in this course demo.</p>
+              <a href="/checkout" id="cart-checkout-link" class="btn btn-dark rounded-pill w-100 cart-checkout-button">Continue to Checkout</a>
+              <p class="cart-secure-note"><i class="bi bi-lock" aria-hidden="true"></i> Secure checkout experience (demo)</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+<%- include("partials/footer") %>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/script.js" defer></script>
+<script src="/js/auth.js" defer></script>
+<script src="/js/cart.js" defer></script>
+</body>
+</html>

@@ -30,6 +30,12 @@ const orderSchema = new mongoose.Schema(
         message: "An order must contain at least one item."
       }
     },
+    delivery: {
+      name: { type: String, required: true, trim: true },
+      email: { type: String, required: true, trim: true, lowercase: true },
+      phone: { type: String, required: true, trim: true },
+      address: { type: String, required: true, trim: true }
+    },
     subtotal: { type: Number, required: true, min: 0 },
     status: {
       type: String,

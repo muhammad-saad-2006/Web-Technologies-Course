@@ -20,40 +20,44 @@ This assignment extends the Allbirds storefront from Assignment 3 with a REST AP
 - [x] Request-logging middleware
 - [x] Local MongoDB connection using Mongoose
 - [x] Server starts only after MongoDB connects
-- [x] API health endpoint reports database connection status
-- [x] Product Mongoose model
-- [x] Repeat-safe seeder for the eight Assignment 3 products
-- [x] `GET /api/products` product-list endpoint
-- [x] `GET /api/products/:id` single-product endpoint
-- [x] User Mongoose model
-- [x] Password hashing with bcrypt
-- [x] Session middleware and protected authentication route
-- [x] Registration, login, current-user and logout API routes
-- [x] Order Mongoose model
-- [x] Protected order creation using current MongoDB product prices
-- [x] Protected endpoint for the current user's order history
-- [ ] Complete Assignment 3 frontend migration and integration
-- [ ] Final testing, screenshots and completion PDF
+- [x] Product model, seeder and product API endpoints
+- [x] User model, password hashing and session-based authentication
+- [x] Protected order creation and current-user order history
+- [x] Assignment 3 Allbirds homepage and product page migrated to EJS
+- [x] Cart and checkout pages migrated to EJS
+- [x] Frontend product loading changed from `products.json` to `GET /api/products`
+- [x] Registration and login pages connected to the authentication APIs
+- [x] Checkout submits an authenticated order to MongoDB
+- [ ] Full local UI and end-to-end testing
+- [ ] Completion PDF and final screenshots
 
-See [server/README.md](server/README.md) for backend setup, authentication, order details and API examples.
+## Pages
 
-## Current API endpoints
+- `/` — homepage and product listing
+- `/product?id=mens-cruiser` — product details
+- `/cart` — shopping bag
+- `/checkout` — authenticated checkout
+- `/login` — sign in
+- `/register` — create account
+
+## API endpoints
 
 ### Products
-
 - `GET /api/products`
 - `GET /api/products/:id`
 
 ### Authentication
-
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 - `GET /api/auth/me` (protected)
 - `POST /api/auth/logout`
 
 ### Orders
-
 - `POST /api/orders` (protected)
 - `GET /api/orders/my` (protected)
 
-Order creation stores the authenticated user's ID, validates products and size options, and calculates prices using MongoDB product records. The endpoint records an order for coursework demonstration; it does not process payment.
+The product browser script reads product data from the MongoDB-backed API. The cart remains in browser localStorage until checkout. Checkout sends product slugs, quantities, sizes and delivery details to the API. The server verifies the session, checks the products and sizes, obtains prices from MongoDB, calculates the subtotal and creates an order linked to the signed-in user.
+
+The order endpoint is a coursework demonstration. It does not process payment or arrange shipping.
+
+See [server/README.md](server/README.md) for setup and API details.

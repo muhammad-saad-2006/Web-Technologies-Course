@@ -18,17 +18,18 @@ const formatOrder = (order) => ({
     size: item.size,
     lineTotal: item.lineTotal
   })),
+  delivery: order.delivery,
   subtotal: order.subtotal,
   status: order.status,
   createdAt: order.createdAt
 });
 
 // POST /api/orders
-// Only a logged-in user can create an order.
-// Product prices and user identity are obtained from trusted server-side data.
+// Only signed-in users can place orders. Prices are always read from MongoDB.
 router.post("/", requireAuth, async (req, res, next) => {
   try {
     const cartItems = req.body.items;
+    const delivery = req.body.delivery || {};
 
     if (!Array.isArray(cartItems) || cartItems.length === 0) {
       return res.status(400).json({
@@ -41,6 +42,28 @@ router.post("/", requireAuth, async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: "An order cannot contain more than 30 different cart items."
+      });
+    }
+
+    const deliveryName = typeof delivery.name === "string" ? delivery.name.trim() : "";
+    const deliveryEmail = typeof delivery.email === "string" ? delivery.email.trim().toLowerCase() : "";
+    const deliveryPhone = typeof delivery.phone === "string" ? delivery.phone.trim() : "";
+    const deliveryAddress = typeof delivery.address === "string" ? delivery.address.trim() : "";
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(deliveryEmail);
+    const phoneDigits = deliveryPhone.replace(/\D/g, "").length;
+
+    if (
+      deliveryName.length < 2 ||
+      deliveryName.length > 120 ||
+      !validEmail ||
+      phoneDigits < 10 ||
+      phoneDigits > 15 ||
+      deliveryAddress.length < 8 ||
+      deliveryAddress.length > 500
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide valid delivery name, email, phone and address details."
       });
     }
 
@@ -75,10 +98,7 @@ router.post("/", requireAuth, async (req, res, next) => {
       slug: { $in: requestedSlugs }
     }).lean();
 
-    const productsBySlug = new Map(
-      products.map((product) => [product.slug, product])
-    );
-
+    const productsBySlug = new Map(products.map((product) => [product.slug, product]));
     const orderItems = [];
     let subtotal = 0;
 
@@ -93,8 +113,7 @@ router.post("/", requireAuth, async (req, res, next) => {
         });
       }
 
-      const selectedSize =
-        typeof cartItem.size === "string" ? cartItem.size.trim() : "";
+      const selectedSize = typeof cartItem.size === "string" ? cartItem.size.trim() : "";
 
       if (product.requiresSize && !selectedSize) {
         return res.status(400).json({
@@ -110,7 +129,6 @@ router.post("/", requireAuth, async (req, res, next) => {
         });
       }
 
-      // Never trust a price sent by the browser.
       const unitPrice = Number(product.price);
       const lineTotal = Number((unitPrice * cartItem.quantity).toFixed(2));
 
@@ -133,6 +151,12 @@ router.post("/", requireAuth, async (req, res, next) => {
     const order = await Order.create({
       user: req.session.userId,
       items: orderItems,
+      delivery: {
+        name: deliveryName,
+        email: deliveryEmail,
+        phone: deliveryPhone,
+        address: deliveryAddress
+      },
       subtotal
     });
 
@@ -146,8 +170,7 @@ router.post("/", requireAuth, async (req, res, next) => {
   }
 });
 
-// GET /api/orders/my
-// Return only the orders belonging to the currently authenticated user.
+// GET /api/orders/my — only return the signed-in user's own orders.
 router.get("/my", requireAuth, async (req, res, next) => {
   try {
     const orders = await Order.find({
