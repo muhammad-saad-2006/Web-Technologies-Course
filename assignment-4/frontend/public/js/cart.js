@@ -70,7 +70,7 @@ function renderCart() {
 
     return `
       <article class="cart-item" data-cart-product="${productId}" data-cart-size="${size}">
-        <a class="cart-item-image-link" href="product.html?id=${encodeURIComponent(item.id)}" aria-label="View ${name}">
+        <a class="cart-item-image-link" href="/product?id=${encodeURIComponent(item.id)}" aria-label="View ${name}">
           <img class="cart-item-image" src="${image}" alt="${name} in ${color}" />
         </a>
         <div class="cart-item-details">
