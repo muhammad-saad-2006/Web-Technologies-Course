@@ -1,6 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 
+const productRoutes = require("./products");
+
 const router = express.Router();
 
 // Report whether both the Express API and MongoDB connection are ready.
@@ -16,5 +18,8 @@ router.get("/health", (req, res) => {
       : "API is running but MongoDB is not connected"
   });
 });
+
+// Mount the product endpoints below /api/products.
+router.use("/products", productRoutes);
 
 module.exports = router;

@@ -10,7 +10,7 @@ This assignment extends the Allbirds storefront from Assignment 3 with a REST AP
 
 ## Project structure
 
-- `server/` contains the Express application, database configuration, models, middleware, API routes and backend setup instructions.
+- `server/` contains the Express application, database configuration, models, middleware, seed data, seeder and API routes.
 - `frontend/views/` contains EJS page templates and reusable partials.
 - `frontend/public/` contains CSS, browser JavaScript and images.
 
@@ -21,20 +21,20 @@ This assignment extends the Allbirds storefront from Assignment 3 with a REST AP
 - [x] Local MongoDB connection using Mongoose
 - [x] Server starts only after MongoDB connects
 - [x] API health endpoint reports database connection status
-- [ ] Product model, seeder and product API endpoints
+- [x] Product Mongoose model
+- [x] Repeat-safe seeder for the eight Assignment 3 products
+- [x] `GET /api/products` product-list endpoint
+- [x] `GET /api/products/:id` single-product endpoint
 - [ ] User registration, login and session authentication
 - [ ] Authenticated order creation
 - [ ] Complete Assignment 3 frontend migration and integration
 - [ ] Final testing, screenshots and completion PDF
 
-See [server/README.md](server/README.md) for backend setup instructions.
+See [server/README.md](server/README.md) for backend setup and API details.
 
-## Required API endpoints
+## Current product API endpoints
 
 - `GET /api/products`
 - `GET /api/products/:id`
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `POST /api/orders`
 
-The final submission PDF and successful API testing evidence will be added after implementation and verification.
+The remaining required endpoints will be added in the authentication and orders stages.
